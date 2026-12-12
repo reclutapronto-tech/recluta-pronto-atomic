@@ -17,6 +17,7 @@ export const canAccess = <
     return true;
   }
 
+  if (params.resource === "rp_jobs") return params.action === "list" || params.action === "show";
   if (params.resource.startsWith("rp_")) return false;
 
   // Non admins can't access the sales resource
