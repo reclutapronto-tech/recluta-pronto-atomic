@@ -1,3 +1,4 @@
+import { useTranslate as useRpResidualTranslate } from "ra-core";
 import { cn } from "@/lib/utils";
 import {
   Pagination,
@@ -44,6 +45,8 @@ export const ListPagination = ({
   rowsPerPageOptions?: number[];
   className?: string;
 }) => {
+const rpResidualTranslate = useRpResidualTranslate();
+
   const translate = useTranslate();
   const {
     hasPreviousPage,
@@ -111,7 +114,7 @@ export const ListPagination = ({
       <div className="hidden md:flex items-center space-x-2">
         <p className="text-sm font-medium">
           <Translate i18nKey="ra.navigation.page_rows_per_page">
-            Rows per page
+            {rpResidualTranslate("rp_residual.text_24", { _: "Rows per page" })}
           </Translate>
         </p>
         <Select

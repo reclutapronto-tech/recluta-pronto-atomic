@@ -1,3 +1,4 @@
+import { useTranslate as useRpResidualTranslate } from "ra-core";
 import * as React from "react";
 import { createPortal } from "react-dom";
 import { Separator } from "@/components/ui/separator";
@@ -56,6 +57,8 @@ import { cn } from "@/lib/utils";
  * );
  */
 export const Breadcrumb = ({ children, ref }: BreadcrumbProps) => {
+const rpResidualTranslate = useRpResidualTranslate();
+
   const breadcrumbPortal = document.getElementById("breadcrumb");
   const isMobile = useIsMobile();
   const [open, setOpen] = React.useState(false);
@@ -72,19 +75,19 @@ export const Breadcrumb = ({ children, ref }: BreadcrumbProps) => {
             <React.Fragment>
               <BreadcrumbItem>
                 <Drawer open={open} onOpenChange={setOpen}>
-                  <DrawerTrigger aria-label="Toggle Menu">
+                  <DrawerTrigger aria-label={rpResidualTranslate("rp_residual.text_3", { _: "Toggle Menu" })}>
                     <BreadcrumbEllipsis className="h-4 w-4" />
                   </DrawerTrigger>
                   <DrawerContent>
                     <DrawerHeader className="text-left">
                       <DrawerTitle>
                         <Translate i18nKey="ra.navigation.breadcrumb_drawer_title">
-                          Navigate to
+                          {rpResidualTranslate("rp_residual.text_4", { _: "Navigate to" })}
                         </Translate>
                       </DrawerTitle>
                       <DrawerDescription>
                         <Translate i18nKey="ra.navigation.breadcrumb_drawer_instructions">
-                          Select a page to navigate to.
+                          {rpResidualTranslate("rp_residual.text_5", { _: "Select a page to navigate to." })}
                         </Translate>
                       </DrawerDescription>
                     </DrawerHeader>
@@ -97,7 +100,7 @@ export const Breadcrumb = ({ children, ref }: BreadcrumbProps) => {
                       <DrawerClose
                         className={cn(buttonVariants({ variant: "outline" }))}
                       >
-                        <Translate i18nKey="ra.action.close">Close</Translate>
+                        <Translate i18nKey="ra.action.close">{rpResidualTranslate("ra.action.close", { _: "Close" })}</Translate>
                       </DrawerClose>
                     </DrawerFooter>
                   </DrawerContent>

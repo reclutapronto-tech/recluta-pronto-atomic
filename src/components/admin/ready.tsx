@@ -1,3 +1,4 @@
+import { useTranslate as useRpResidualTranslate } from "ra-core";
 import {
   ScanFace,
   BookOpenText,
@@ -13,7 +14,9 @@ import {
  *
  * @see {@link https://marmelab.com/shadcn-admin-kit/docs/ready/ Ready documentation}
  */
-export const Ready = () => (
+export const Ready = () => {
+const rpResidualTranslate = useRpResidualTranslate();
+return ((
   <div className="flex flex-col h-screen">
     <div
       className="flex-1 flex flex-col text-white text-center justify-center items-center"
@@ -23,9 +26,9 @@ export const Ready = () => (
       }}
     >
       <ScanFace className="w-32 h-32 mb-4" />
-      <h1 className="text-3xl mb-4">Welcome to shadcn-admin-kit</h1>
+      <h1 className="text-3xl mb-4">{rpResidualTranslate("rp_residual.text_31", { _: "Welcome to shadcn-admin-kit" })}</h1>
       <div className="text-lg opacity-75">
-        Your application is properly configured.
+        {rpResidualTranslate("rp_residual.text_32", { _: "Your application is properly configured." })}
         <br />
         Now you can add a &lt;Resource&gt; as child of
         &lt;Admin&gt;&lt;/Admin&gt;
@@ -35,7 +38,7 @@ export const Ready = () => (
       <div className="text-xl">
         <a href="https://marmelab.com/shadcn-admin-kit/docs">
           <BookOpenText className="inline mr-4 w-10 h-10" />
-          Documentation
+          {rpResidualTranslate("rp_residual.text_34", { _: "Documentation" })}
         </a>
       </div>
       <div className="text-xl">
@@ -52,4 +55,5 @@ export const Ready = () => (
       </div>
     </div>
   </div>
-);
+));
+};

@@ -1,3 +1,4 @@
+import { useTranslate as useRpResidualTranslate } from "ra-core";
 import type { ReactNode } from "react";
 import { useListContext, Translate } from "ra-core";
 import { Card } from "@/components/ui/card";
@@ -52,6 +53,8 @@ export const BulkActionsToolbar = ({
 }: {
   children?: ReactNode;
 }) => {
+const rpResidualTranslate = useRpResidualTranslate();
+
   const { selectedIds, onUnselectItems } = useListContext();
   if (!selectedIds?.length) {
     return null;
@@ -75,7 +78,7 @@ export const BulkActionsToolbar = ({
             i18nKey="ra.action.bulk_actions"
             options={{ smart_count: selectedIds.length }}
           >
-            {selectedIds.length} rows selected
+            {selectedIds.length} {rpResidualTranslate("rp_residual.text_7", { _: "rows selected" })}
           </Translate>
         </span>
       </div>

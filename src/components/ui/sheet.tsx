@@ -1,3 +1,4 @@
+import { useTranslate as useRpResidualTranslate } from "ra-core";
 "use client"
 
 import * as React from "react"
@@ -46,6 +47,8 @@ function SheetContent({
   side?: "top" | "right" | "bottom" | "left"
   showCloseButton?: boolean
 }) {
+const rpResidualTranslate = useRpResidualTranslate();
+
   return (
     <SheetPortal>
       <SheetOverlay />
@@ -71,7 +74,7 @@ function SheetContent({
             }
           >
             <XIcon className="size-6 md:size-4" />
-            <span className="sr-only">Close</span>
+            <span className="sr-only">{rpResidualTranslate("ra.action.close", { _: "Close" })}</span>
           </SheetPrimitive.Close>
         )}
       </SheetPrimitive.Popup>

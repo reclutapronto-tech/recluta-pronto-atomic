@@ -1,3 +1,4 @@
+import { useTranslate as useRpResidualTranslate } from "ra-core";
 import * as React from "react"
 import { type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
@@ -10,10 +11,12 @@ import {
 } from "lucide-react"
 
 function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
+const rpResidualTranslate = useRpResidualTranslate();
+
   return (
     <nav
       role="navigation"
-      aria-label="pagination"
+      aria-label={rpResidualTranslate("rp_residual.text_212", { _: "pagination" })}
       data-slot="pagination"
       className={cn("mx-auto flex w-full justify-center", className)}
       {...props}
@@ -68,9 +71,11 @@ function PaginationPrevious({
   text = "Previous",
   ...props
 }: React.ComponentProps<typeof PaginationLink> & { text?: string }) {
+const rpResidualTranslate = useRpResidualTranslate();
+
   return (
     <PaginationLink
-      aria-label="Go to previous page"
+      aria-label={rpResidualTranslate("ra.navigation.previous", { _: "Go to previous page" })}
       size="default"
       className={cn("pl-2!", className)}
       {...props}
@@ -86,9 +91,11 @@ function PaginationNext({
   text = "Next",
   ...props
 }: React.ComponentProps<typeof PaginationLink> & { text?: string }) {
+const rpResidualTranslate = useRpResidualTranslate();
+
   return (
     <PaginationLink
-      aria-label="Go to next page"
+      aria-label={rpResidualTranslate("ra.navigation.next", { _: "Go to next page" })}
       size="default"
       className={cn("pr-2!", className)}
       {...props}
@@ -103,6 +110,8 @@ function PaginationEllipsis({
   className,
   ...props
 }: React.ComponentProps<"span">) {
+const rpResidualTranslate = useRpResidualTranslate();
+
   return (
     <span
       aria-hidden
@@ -114,7 +123,7 @@ function PaginationEllipsis({
       {...props}
     >
       <MoreHorizontalIcon />
-      <span className="sr-only">More pages</span>
+      <span className="sr-only">{rpResidualTranslate("rp_residual.text_215", { _: "More pages" })}</span>
     </span>
   )
 }

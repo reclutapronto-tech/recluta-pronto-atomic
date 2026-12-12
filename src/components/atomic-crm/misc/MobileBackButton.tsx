@@ -1,9 +1,12 @@
+import { useTranslate as useRpResidualTranslate } from "ra-core";
 import { useResourceContext, useCreatePath } from "ra-core";
 import { useNavigate } from "react-router";
 import { ChevronLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export const MobileBackButton = (props: { resource?: string; to?: string }) => {
+const rpResidualTranslate = useRpResidualTranslate();
+
   const resource = useResourceContext(props);
   const navigate = useNavigate();
   const createPath = useCreatePath();
@@ -27,7 +30,7 @@ export const MobileBackButton = (props: { resource?: string; to?: string }) => {
       }}
     >
       <ChevronLeft className="size-6" />
-      <span className="sr-only">Back{to ? "" : " to list"}</span>
+      <span className="sr-only">{rpResidualTranslate("rp_residual.text_131", { _: "Back" })}{to ? "" : " to list"}</span>
     </Button>
   );
 };

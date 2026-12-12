@@ -1,3 +1,4 @@
+import { useTranslate as useRpResidualTranslate } from "ra-core";
 import * as React from "react"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
@@ -6,9 +7,11 @@ import { cn } from "@/lib/utils"
 import { ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
 
 function Breadcrumb({ className, ...props }: React.ComponentProps<"nav">) {
+const rpResidualTranslate = useRpResidualTranslate();
+
   return (
     <nav
-      aria-label="breadcrumb"
+      aria-label={rpResidualTranslate("rp_residual.text_208", { _: "breadcrumb" })}
       data-slot="breadcrumb"
       className={cn(className)}
       {...props}
@@ -94,6 +97,8 @@ function BreadcrumbEllipsis({
   className,
   ...props
 }: React.ComponentProps<"span">) {
+const rpResidualTranslate = useRpResidualTranslate();
+
   return (
     <span
       data-slot="breadcrumb-ellipsis"
@@ -106,7 +111,7 @@ function BreadcrumbEllipsis({
       {...props}
     >
       <MoreHorizontalIcon />
-      <span className="sr-only">More</span>
+      <span className="sr-only">{rpResidualTranslate("rp_residual.text_209", { _: "More" })}</span>
     </span>
   )
 }

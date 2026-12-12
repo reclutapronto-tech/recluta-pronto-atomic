@@ -1,3 +1,4 @@
+import { useTranslate as useRpResidualTranslate } from "ra-core";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronDown, Search, XIcon } from "lucide-react";
 import { useDataProvider, useDebouncedEvent, useTranslate } from "ra-core";
@@ -219,6 +220,8 @@ export const GlobalSearchDialog = ({
   onOpenChange: (open: boolean) => void;
   inputRef?: RefObject<HTMLInputElement | null>;
 }) => {
+const rpResidualTranslate = useRpResidualTranslate();
+
   const translate = useTranslate();
   const navigate = useNavigate();
   const isMobile = useIsMobile();
@@ -310,7 +313,7 @@ export const GlobalSearchDialog = ({
           {searchInput}
           <DrawerClose render={<Button variant="ghost" size="icon-lg" />}>
             <XIcon className="size-5" />
-            <span className="sr-only">Close</span>
+            <span className="sr-only">{rpResidualTranslate("ra.action.close", { _: "Close" })}</span>
           </DrawerClose>
         </div>
       ) : (

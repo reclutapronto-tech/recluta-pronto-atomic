@@ -1,3 +1,4 @@
+import { useTranslate as useRpResidualTranslate } from "ra-core";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import * as React from "react";
 import { useCallback, useId } from "react";
@@ -91,6 +92,8 @@ export const AutocompleteInput = (
         React.ReactNode | ((option: any | undefined) => React.ReactNode);
     } & Pick<PopoverPrimitive.Root.Props, "modal">,
 ) => {
+const rpResidualTranslate = useRpResidualTranslate();
+
   const {
     clearable = false,
     filterToQuery = DefaultFilterToQuery,
@@ -265,7 +268,7 @@ export const AutocompleteInput = (
             {/* We handle the filtering ourselves */}
             <Command shouldFilter={!isFromReference}>
               <CommandInput
-                placeholder="Search..."
+                placeholder={rpResidualTranslate("rp_residual.text_1", { _: "Search..." })}
                 value={filterValue}
                 onValueChange={(filter) => {
                   setFilterValue(filter);
@@ -280,7 +283,7 @@ export const AutocompleteInput = (
                 }}
               />
               <CommandList ref={listRef}>
-                <CommandEmpty>No matching item found.</CommandEmpty>
+                <CommandEmpty>{rpResidualTranslate("rp_residual.text_2", { _: "No matching item found." })}</CommandEmpty>
                 <CommandGroup>
                   {finalChoices.map((choice) => {
                     const isCreateItem =

@@ -1,3 +1,4 @@
+import { useTranslate as useRpResidualTranslate } from "ra-core";
 import type { FallbackProps } from "react-error-boundary";
 import { useResetErrorBoundaryOnLocationChange, Translate } from "ra-core";
 import { CircleAlert, History } from "lucide-react";
@@ -19,6 +20,8 @@ import type { HtmlHTMLAttributes, ErrorInfo } from "react";
  * @see {@link https://marmelab.com/shadcn-admin-kit/docs/error Error documentation}
  */
 export const Error = (props: InternalErrorProps & {}) => {
+const rpResidualTranslate = useRpResidualTranslate();
+
   const { error, errorInfo, resetErrorBoundary, ...rest } = props;
 
   useResetErrorBoundaryOnLocationChange(resetErrorBoundary);
@@ -56,31 +59,31 @@ export const Error = (props: InternalErrorProps & {}) => {
           </Accordion>
 
           <p className="text-center ">
-            Need help with this error? Try the following:
+            {rpResidualTranslate("rp_residual.text_15", { _: "Need help with this error? Try the following:" })}
           </p>
           <div>
             <ul className="list-disc">
               <li>
-                Check the{" "}
+                {rpResidualTranslate("rp_residual.text_16", { _: "Check the" })}{" "}
                 <a
                   className="text-primary underline-offset-4 hover:underline"
                   href="https://marmelab.com/shadcn-admin-kit/docs"
                 >
-                  shadcn-admin-kit documentation
+                  {rpResidualTranslate("rp_residual.text_17", { _: "shadcn-admin-kit documentation" })}
                 </a>
               </li>
               <li>
-                Search on{" "}
+                {rpResidualTranslate("rp_residual.text_18", { _: "Search on" })}{" "}
                 <a
                   className="text-primary underline-offset-4 hover:underline"
                   href="https://stackoverflow.com/questions/tagged/shadcn-admin-kit"
                 >
                   StackOverflow
                 </a>{" "}
-                for community answers
+                {rpResidualTranslate("rp_residual.text_20", { _: "for community answers" })}
               </li>
               <li>
-                Get help from the core team via{" "}
+                {rpResidualTranslate("rp_residual.text_21", { _: "Get help from the core team via" })}{" "}
                 <a
                   className="text-primary underline-offset-4 hover:underline"
                   href="https://marmelab.com/shadcn-admin-kit/"

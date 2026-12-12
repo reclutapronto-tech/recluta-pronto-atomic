@@ -1,3 +1,4 @@
+import { useTranslate as useRpResidualTranslate } from "ra-core";
 import type { ComponentProps, ReactNode } from "react";
 import { useState, useEffect, Children } from "react";
 import { createPortal } from "react-dom";
@@ -127,6 +128,8 @@ export interface ColumnsButtonProps extends ComponentProps<typeof Button> {
  * @see ColumnsButton
  */
 export const ColumnsSelector = ({ children }: ColumnsSelectorProps) => {
+const rpResidualTranslate = useRpResidualTranslate();
+
   const translate = useTranslate();
   const { storeKey, defaultHiddenColumns } = useDataTableStoreContext();
   const [columnRanks, setColumnRanks] = useStore<number[] | undefined>(
@@ -184,7 +187,7 @@ export const ColumnsSelector = ({ children }: ColumnsSelectorProps) => {
             <button
               onClick={() => setColumnFilter("")}
               className="absolute right-8 top-2 h-4 w-4 text-muted-foreground"
-              aria-label="Clear"
+              aria-label={rpResidualTranslate("rp_residual.text_9", { _: "Clear" })}
             >
               ×
             </button>
@@ -212,7 +215,7 @@ export const ColumnsSelector = ({ children }: ColumnsSelectorProps) => {
             setHiddenColumns(defaultHiddenColumns);
           }}
         >
-          Reset
+          {rpResidualTranslate("ra.action.reset", { _: "Reset" })}
         </Button>
       </div>
     </div>,

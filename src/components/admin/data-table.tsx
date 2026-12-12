@@ -1,3 +1,4 @@
+import { useTranslate as useRpResidualTranslate } from "ra-core";
 import type { ReactNode } from "react";
 import { Children, createElement, isValidElement, useCallback } from "react";
 import type {
@@ -286,9 +287,11 @@ const isPromise = (value: any): value is Promise<any> =>
   value && typeof value.then === "function";
 
 const DataTableEmpty = () => {
+const rpResidualTranslate = useRpResidualTranslate();
+
   return (
     <Alert>
-      <AlertDescription>No results found.</AlertDescription>
+      <AlertDescription>{rpResidualTranslate("rp_residual.text_13", { _: "No results found." })}</AlertDescription>
     </Alert>
   );
 };

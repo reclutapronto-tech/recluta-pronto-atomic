@@ -1,3 +1,4 @@
+import { useTranslate as useRpResidualTranslate } from "ra-core";
 import { useState } from "react";
 import { Form, required, useLogin, useNotify } from "ra-core";
 import type { SubmitHandler, FieldValues } from "react-hook-form";
@@ -17,6 +18,8 @@ import { useConfigurationContext } from "@/components/atomic-crm/root/Configurat
  * @see {@link https://marmelab.com/shadcn-admin-kit/docs/security Security documentation}
  */
 export const LoginPage = (props: { redirectTo?: string }) => {
+const rpResidualTranslate = useRpResidualTranslate();
+
   const { darkModeLogo, title } = useConfigurationContext();
   const { redirectTo } = props;
   const [loading, setLoading] = useState(false);
@@ -65,17 +68,17 @@ export const LoginPage = (props: { redirectTo?: string }) => {
         <div className="flex flex-col justify-center w-full p-4 lg:p-8">
           <div className="w-full space-y-6 lg:mx-auto lg:w-[350px]">
             <div className="text-center">
-              <h1 className="text-2xl font-semibold tracking-tight">Sign in</h1>
+              <h1 className="text-2xl font-semibold tracking-tight">{rpResidualTranslate("ra.auth.sign_in", { _: "Sign in" })}</h1>
             </div>
             <Form className="space-y-8" onSubmit={handleSubmit}>
               <TextInput
-                label="Email"
+                label={rpResidualTranslate("ra.auth.email", { _: "Email" })}
                 source="email"
                 type="email"
                 validate={required()}
               />
               <TextInput
-                label="Password"
+                label={rpResidualTranslate("ra.auth.password", { _: "Password" })}
                 source="password"
                 type="password"
                 validate={required()}
@@ -85,7 +88,7 @@ export const LoginPage = (props: { redirectTo?: string }) => {
                 className="w-full cursor-pointer"
                 disabled={loading}
               >
-                Sign in
+                {rpResidualTranslate("ra.auth.sign_in", { _: "Sign in" })}
               </Button>
             </Form>
 
@@ -93,7 +96,7 @@ export const LoginPage = (props: { redirectTo?: string }) => {
               to={"/forgot-password"}
               className="block text-sm text-center hover:underline"
             >
-              Forgot your password?
+              {rpResidualTranslate("ra-supabase.auth.forgot_password", { _: "Forgot your password?" })}
             </Link>
           </div>
         </div>

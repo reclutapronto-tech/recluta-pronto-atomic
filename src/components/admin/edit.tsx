@@ -1,3 +1,4 @@
+import { useTranslate as useRpResidualTranslate } from "ra-core";
 import type { EditBaseProps } from "ra-core";
 import {
   EditBase,
@@ -87,6 +88,8 @@ export const EditView = ({
   className,
   children,
 }: EditViewProps) => {
+const rpResidualTranslate = useRpResidualTranslate();
+
   const context = useEditContext();
 
   const resource = useResourceContext();
@@ -120,7 +123,7 @@ export const EditView = ({
           {hasDashboard && (
             <BreadcrumbItem>
               <LinkBase to="/">
-                <Translate i18nKey="ra.page.dashboard">Home</Translate>
+                <Translate i18nKey="ra.page.dashboard">{rpResidualTranslate("rp_residual.text_14", { _: "Home" })}</Translate>
               </LinkBase>
             </BreadcrumbItem>
           )}

@@ -1,3 +1,4 @@
+import { useTranslate as useRpResidualTranslate } from "ra-core";
 import { XIcon } from "lucide-react";
 import { type ReactNode, useRef } from "react";
 import { Button } from "@/components/ui/button";
@@ -29,6 +30,8 @@ export const FormDrawer = ({
   onOpenChange,
   children,
 }: FormDrawerProps) => {
+const rpResidualTranslate = useRpResidualTranslate();
+
   const popupRef = useRef<HTMLDivElement>(null);
 
   const focusField = () => {
@@ -62,7 +65,7 @@ export const FormDrawer = ({
             }
           >
             <XIcon className="size-5" />
-            <span className="sr-only">Close</span>
+            <span className="sr-only">{rpResidualTranslate("ra.action.close", { _: "Close" })}</span>
           </DrawerClose>
         </DrawerContent>
       </DrawerVirtualKeyboardProvider>

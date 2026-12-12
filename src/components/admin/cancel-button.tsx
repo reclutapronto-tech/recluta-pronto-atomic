@@ -1,3 +1,4 @@
+import { useTranslate as useRpResidualTranslate } from "ra-core";
 import { CircleX } from "lucide-react";
 import { Translate, useNavigate } from "ra-core";
 
@@ -29,6 +30,8 @@ import { Button } from "../ui/button";
  * );
  */
 export function CancelButton(props: React.ComponentProps<"button">) {
+const rpResidualTranslate = useRpResidualTranslate();
+
   const navigate = useNavigate();
   return (
     <Button
@@ -39,7 +42,7 @@ export function CancelButton(props: React.ComponentProps<"button">) {
       {...props}
     >
       <CircleX />
-      <Translate i18nKey="ra.action.cancel">Cancel</Translate>
+      <Translate i18nKey="ra.action.cancel">{rpResidualTranslate("ra.action.cancel", { _: "Cancel" })}</Translate>
     </Button>
   );
 }

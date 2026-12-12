@@ -1,3 +1,4 @@
+import { useTranslate as useRpResidualTranslate } from "ra-core";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -79,6 +80,8 @@ export const CreateView = ({
   children,
   className,
 }: CreateViewProps) => {
+const rpResidualTranslate = useRpResidualTranslate();
+
   const context = useCreateContext();
 
   const resource = useResourceContext();
@@ -103,7 +106,7 @@ export const CreateView = ({
           {hasDashboard && (
             <BreadcrumbItem>
               <LinkBase to="/">
-                <Translate i18nKey="ra.page.dashboard">Home</Translate>
+                <Translate i18nKey="ra.page.dashboard">{rpResidualTranslate("rp_residual.text_11", { _: "Home" })}</Translate>
               </LinkBase>
             </BreadcrumbItem>
           )}
@@ -111,7 +114,7 @@ export const CreateView = ({
             <LinkBase to={listLink}>{listLabel}</LinkBase>
           </BreadcrumbItem>
           <BreadcrumbPage>
-            <Translate i18nKey="ra.action.create">Create</Translate>
+            <Translate i18nKey="ra.action.create">{rpResidualTranslate("ra.action.create", { _: "Create" })}</Translate>
           </BreadcrumbPage>
         </Breadcrumb>
       )}

@@ -1,3 +1,8 @@
+import { residualEnglishMessages, residualSpanishMessages } from "./residualUiMessages";
+import { spanishReactAdminMessages } from "./spanishReactAdminMessages";
+import { spanishSupabaseMessages } from "./spanishSupabaseMessages";
+
+import { spanishCrmMessages } from "./spanishCrmMessages";
 import { mergeTranslations } from "ra-core";
 import polyglotI18nProvider from "ra-i18n-polyglot";
 import englishMessages from "ra-language-english";
@@ -47,6 +52,7 @@ const englishCatalog = mergeTranslations(
   raSupabaseEnglishMessages,
   raSupabaseEnglishMessagesOverride,
   englishCrmMessages,
+  residualEnglishMessages,
 );
 
 const frenchCatalog = mergeTranslations(
@@ -57,21 +63,36 @@ const frenchCatalog = mergeTranslations(
   frenchCrmMessages,
 );
 
-export const getInitialLocale = (): "en" | "fr" => {
-  if (typeof navigator === "undefined") {
-    return "en";
-  }
+const spanishCatalog = mergeTranslations(
+    englishCatalog,
+    spanishReactAdminMessages,
+    spanishSupabaseMessages,
+    {
+        "ra-supabase": {
+            auth: {
+                password_reset: "Revisa tu correo para restablecer tu contraseña.",
+            },
+            oauth: {
+                authorize: "Autorizar aplicación",
+                authorize_details: "Esta aplicación solicita acceso a tu cuenta.",
+                access_scope: "Podrá consultar y modificar tus datos con los mismos permisos que tu cuenta.",
+                approved: "Autorización aprobada",
+                close_tab: "Ya puedes cerrar esta pestaña.",
+                no_request: "No se encontró una solicitud de autorización",
+            },
+        },
+    },
+    spanishCrmMessages,
+  residualSpanishMessages,
+);
 
-  const browserLocale = navigator.languages?.[0] ?? navigator.language;
-  if (browserLocale?.toLowerCase().startsWith("fr")) {
-    return "fr";
-  }
-
-  return "en";
-};
+export const getInitialLocale = (): "es-MX" => "es-MX";
 
 export const i18nProvider = polyglotI18nProvider(
   (locale) => {
+    if (locale === "es-MX") {
+      return spanishCatalog;
+    }
     if (locale === "fr") {
       return frenchCatalog;
     }
@@ -81,6 +102,7 @@ export const i18nProvider = polyglotI18nProvider(
   [
     { locale: "en", name: "English" },
     { locale: "fr", name: "Français" },
+    { locale: "es-MX", name: "Español (México)" },
   ],
   { allowMissing: true },
 );

@@ -1,3 +1,4 @@
+import { useTranslate as useRpResidualTranslate } from "ra-core";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTheme } from "@/components/admin/use-theme";
 import { ChevronRight, KeyRound } from "lucide-react";
@@ -94,6 +95,8 @@ const ChangePasswordButton = () => {
 };
 
 export const SettingsPageMobile = () => {
+const rpResidualTranslate = useRpResidualTranslate();
+
   const translate = useTranslate();
   const authProvider = useAuthProvider();
   const logout = useLogout();
@@ -125,7 +128,7 @@ export const SettingsPageMobile = () => {
               onClick={() => logout()}
             >
               <LogOut className="size-5 mr-3" />
-              <Translate i18nKey="ra.auth.logout">Log out</Translate>
+              <Translate i18nKey="ra.auth.logout">{rpResidualTranslate("ra.auth.logout", { _: "Log out" })}</Translate>
             </Button>
           </div>
         </div>
