@@ -8,6 +8,7 @@ import {
 import { cn } from "@/lib/utils";
 import {
   Home,
+  BriefcaseBusiness,
   ListTodo,
   Plus,
   Settings,
@@ -15,7 +16,7 @@ import {
   UserPlus,
   Users,
 } from "lucide-react";
-import { useTranslate } from "ra-core";
+import { CanAccess, useTranslate } from "ra-core";
 import { Link, matchPath, useLocation, useMatch } from "react-router";
 import { ContactCreateSheet } from "../contacts/ContactCreateSheet";
 import { useState } from "react";
@@ -83,6 +84,14 @@ export const MobileNavigation = () => {
             label={translate("resources.tasks.name", { smart_count: 2 })}
             isActive={currentPath === "/tasks"}
           />
+          <CanAccess resource="rp_jobs" action="list">
+            <NavigationButton
+              href="/vacantes"
+              Icon={BriefcaseBusiness}
+              label="Vacantes"
+              isActive={!!matchPath("/vacantes/*", location.pathname)}
+            />
+          </CanAccess>
           <SettingsButton />
         </>
       </div>
@@ -105,7 +114,7 @@ const NavigationButton = ({
     to={href}
     className={cn(
       buttonVariants({ variant: "ghost" }),
-      "flex-col gap-1 h-auto py-2 px-1 rounded-md w-16",
+      "flex-col gap-1 h-auto py-2 px-1 rounded-md min-w-0 flex-1 max-w-16",
       isActive ? null : "text-muted-foreground",
     )}
   >
