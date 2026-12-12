@@ -19,6 +19,7 @@ const money = new Intl.NumberFormat("es-MX", {
 });
 const pageSize = 20;
 
+type Asset = { job_id:number; title:string; category:string; storage_path:string; mime_type:string; url?:string };
 type Relation = { name?: string | null; municipality?: string | null };
 type Job = {
   id: number;
@@ -64,7 +65,7 @@ function VacanciesContent() {
         .select("administrator,disabled")
         .eq("user_id", auth.user.id)
         .single();
-      if (staffError || !staff?.administrator || staff.disabled)
+      if (staffError || !staff || staff.disabled)
         throw new Error("Acceso no autorizado");
       let query = client
         .from("rp_jobs")
@@ -84,10 +85,26 @@ function VacanciesContent() {
         throw new Error("No se pudo consultar el catálogo de vacantes", {
           cause: result.error,
         });
-      return {
-        jobs: (result.data ?? []) as unknown as Job[],
-        total: result.count ?? 0,
-      };
+      const jobs = (result.data ?? []) as unknown as Job[];
+      let assets: Asset[] = [];
+      if (jobs.length) {
+        const { data: assetRows } = await client
+          .from("rp_job_assets")
+          .select("job_id,title,category,storage_path,mime_type")
+          .in("job_id", jobs.map((j) => j.id))
+          .eq("approval_status", "approved")
+          .eq("active", true);
+        assets = (assetRows ?? []) as Asset[];
+        const paths = [...new Set(assets.map((a) => a.storage_path))];
+        if (paths.length) {
+          const { data: signed } = await client.storage
+            .from("rp-vacantes-privado")
+            .createSignedUrls(paths, 3600);
+          const urlByPath = new Map((signed ?? []).map((s) => [s.path, s.signedUrl]));
+          assets = assets.map((a) => ({ ...a, url: urlByPath.get(a.storage_path) ?? undefined }));
+        }
+      }
+      return { jobs, total: result.count ?? 0, assets };
     },
   });
   return (
@@ -96,7 +113,7 @@ function VacanciesContent() {
         <div>
           <h1 className="text-2xl font-semibold">Vacantes</h1>
           <p className="text-sm text-muted-foreground">
-            Catálogo industrial · consulta administrativa
+            Catálogo industrial · empresas actualizadas a diario
           </p>
         </div>
         <Button
@@ -210,6 +227,28 @@ function VacanciesContent() {
                   {job.salary_note && (
                     <p className="text-muted-foreground">{job.salary_note}</p>
                   )}
+                  <div className="space-y-2">
+                    <p className="font-medium">Multimedia</p>
+                    {(data?.assets ?? []).filter((a) => a.job_id === job.id).length === 0 ? (
+                      <p className="text-muted-foreground">Sin multimedia registrada.</p>
+                    ) : (
+                      <ul className="space-y-1">
+                        {(data?.assets ?? [])
+                          .filter((a) => a.job_id === job.id)
+                          .map((a) => (
+                            <li key={a.storage_path + a.category}>
+                              {a.url ? (
+                                <a className="underline" href={a.url} target="_blank" rel="noreferrer">
+                                  {a.title}
+                                </a>
+                              ) : (
+                                a.title
+                              )}
+                            </li>
+                          ))}
+                      </ul>
+                    )}
+                  </div>
                 </CardContent>
               </Card>
             ))}
