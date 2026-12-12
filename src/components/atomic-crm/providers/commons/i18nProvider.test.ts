@@ -6,10 +6,11 @@ afterEach(() => {
 });
 
 describe("i18nProvider", () => {
-  it("registers en and fr locales", () => {
+  it("registers en, fr and es-MX locales", () => {
     expect(i18nProvider.getLocales?.()).toEqual([
       { locale: "en", name: "English" },
       { locale: "fr", name: "Français" },
+      { locale: "es-MX", name: "Español (México)" },
     ]);
   });
 
@@ -45,21 +46,21 @@ describe("i18nProvider", () => {
     );
   });
 
-  it("uses browser french locale when available", () => {
+  it("defaults to es-MX even with French browser locale", () => {
     vi.stubGlobal("navigator", {
       language: "fr-FR",
       languages: ["fr-FR", "en-US"],
     });
 
-    expect(getInitialLocale()).toBe("fr");
+    expect(getInitialLocale()).toBe("es-MX");
   });
 
-  it("falls back to english when browser locale is unsupported", () => {
+  it("defaults to es-MX for unsupported browser locales", () => {
     vi.stubGlobal("navigator", {
       language: "es-ES",
       languages: ["es-ES", "pt-BR"],
     });
 
-    expect(getInitialLocale()).toBe("en");
+    expect(getInitialLocale()).toBe("es-MX");
   });
 });
