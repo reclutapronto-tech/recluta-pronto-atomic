@@ -23,17 +23,17 @@ const money = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN
 const pageSize = 20;
 const brand = (name: string) => {
   const n = name.toLowerCase();
-  if (n.includes("aam")) return { logo: "/logos/aam.png", accent: "#c8102e" };
-  if (n.includes("abb")) return { logo: "/logos/abb.png", accent: "#ff000f" };
-  if (n.includes("afl")) return { logo: "/logos/afl.png", accent: "#0057a8" };
-  if (n.includes("cadrex")) return { logo: "/logos/cadrex.png", accent: "#7c3aed" };
-  if (n.includes("conmet")) return { logo: "/logos/conmet.png", accent: "#003da5" };
-  if (n.includes("corning")) return { logo: "/logos/corning.png", accent: "#00539b" };
-  if (n.includes("curtidos")) return { logo: "/logos/curtidos.png", accent: "#8a5a2b" };
-  if (n.includes("farmacia")) return { logo: "/logos/farmacias.png", accent: "#0072bc" };
-  if (n.includes("hisense")) return { logo: "/logos/hisense.png", accent: "#009a8c" };
-  if (n.includes("yusung")) return { logo: "/logos/yusung.png", accent: "#1b3a6b" };
-  return { logo: "", accent: "#0f766e" };
+  if (n.includes("aam")) return { logo: "/logos/aam.png", hero: "/heroes/aam.jpg", accent: "#c8102e" };
+  if (n.includes("abb")) return { logo: "/logos/abb.png", hero: "/heroes/abb.jpg", accent: "#ff000f" };
+  if (n.includes("afl")) return { logo: "/logos/afl.png", hero: "/heroes/afl.jpg", accent: "#0057a8" };
+  if (n.includes("cadrex")) return { logo: "/logos/cadrex.png", hero: "/heroes/cadrex.jpg", accent: "#7c3aed" };
+  if (n.includes("conmet")) return { logo: "/logos/conmet.png", hero: "/heroes/conmet.jpg", accent: "#003da5" };
+  if (n.includes("corning")) return { logo: "/logos/corning.png", hero: "/heroes/corning.jpg", accent: "#00539b" };
+  if (n.includes("curtidos")) return { logo: "/logos/curtidos.png", hero: "/heroes/curtidos.jpg", accent: "#8a5a2b" };
+  if (n.includes("farmacia")) return { logo: "/logos/farmacias.png", hero: "/heroes/farmacias.jpg", accent: "#0072bc" };
+  if (n.includes("hisense")) return { logo: "/logos/hisense.png", hero: "/heroes/hisense.jpg", accent: "#009a8c" };
+  if (n.includes("yusung")) return { logo: "/logos/yusung.png", hero: "/heroes/yusung.jpg", accent: "#1b3a6b" };
+  return { logo: "", hero: "", accent: "#0f766e" };
 };
 
 
@@ -147,7 +147,7 @@ function VacanciesContent() {
   const assetsOf = (id: number) => (data?.assets ?? []).filter((a) => a.job_id === id);
 
   return (
-    <main className="mx-auto max-w-screen-xl space-y-4 bg-stone-50 p-4 pb-24 md:pb-4">
+    <main className="mx-auto w-full max-w-screen-xl space-y-4 overflow-x-hidden bg-stone-50 p-3 pb-24 sm:p-4 md:pb-4">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-stone-900">Vacantes</h1>
@@ -179,14 +179,14 @@ function VacanciesContent() {
       ) : (
         <>
           <p className="text-sm text-stone-500">{data?.total ?? 0} vacantes registradas</p>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {data?.jobs.map((job) => {
               const company = relation(job.companies)?.name ?? "Empresa no disponible";
               const plant = relation(job.rp_plants);
               const w = weekly(job);
               const assets = assetsOf(job.id);
               return (
-                <article key={job.id} className="flex flex-col rounded-2xl border bg-white p-5 shadow-sm" style={{ borderTop: `5px solid ${brand(company).accent}` }}>
+                <article key={job.id} className="flex min-w-0 flex-col overflow-hidden rounded-2xl border bg-white p-5 shadow-sm" style={{ borderTop: `5px solid ${brand(company).accent}` }}>
                   <div className="mb-3 flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2">
                       {brand(company).logo ? <img src={brand(company).logo} alt={company} className="h-10 w-14 rounded-lg border bg-white object-contain p-1" /> : <span className="flex h-9 w-9 items-center justify-center rounded-lg border bg-stone-50 text-sm font-bold">{company.charAt(0)}</span>}
@@ -206,7 +206,7 @@ function VacanciesContent() {
                     </p>
                     <p className="text-sm opacity-90">Sueldo diario: {fmt(job.daily_salary)}</p>
                   </div>
-                  <div className="mb-3 grid grid-cols-2 gap-2 text-sm">
+                  <div className="mb-3 grid grid-cols-2 gap-2 text-sm [&>*]:min-w-0 [&_p]:break-words">
                     <div className="rounded-lg border bg-stone-50 px-3 py-2">
                       <p className="text-xs text-stone-500">🎓 Escolaridad</p>
                       <p className="font-medium">{job.education ?? "No confirmada"}</p>
@@ -262,79 +262,120 @@ function VacanciesContent() {
         </>
       )}
 
-      {selected && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/50 p-3 md:p-6" role="dialog" aria-modal="true">
-          <div className="mx-auto max-w-3xl space-y-4 rounded-2xl bg-stone-50 p-5 shadow-xl">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-stone-500">
-                  {relation(selected.companies)?.name ?? "Empresa"}
-                </p>
-                <h2 className="text-2xl font-bold text-stone-900">{selected.title}</h2>
-                <p className="text-sm text-stone-500">
-                  📍 {relation(selected.rp_plants)?.name ?? "Planta no confirmada"}
-                  {relation(selected.rp_plants)?.municipality ? ` · ${relation(selected.rp_plants)?.municipality}, N.L.` : ""}
-                </p>
+      {selected && (() => {
+        const company = relation(selected.companies)?.name ?? "Empresa";
+        const b = brand(company);
+        const assets = assetsOf(selected.id);
+        const images = assets.filter((a) => a.url && (a.mime_type?.startsWith("image") || /\.(jpe?g|png|webp)$/i.test(a.title)));
+        const pdfs = assets.filter((a) => a.url && (a.mime_type?.includes("pdf") || /\.pdf$/i.test(a.title)));
+        const share = async (title: string, url?: string) => {
+          const text = `${selected.title} · ${company} · Recluta Pronto`;
+          if (navigator.share) { try { await navigator.share({ title, text, url: url ?? window.location.href }); return; } catch {} }
+          window.open(`https://wa.me/?text=${encodeURIComponent(text + " " + (url ?? window.location.href))}`, "_blank");
+        };
+        return (
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-white" role="dialog" aria-modal="true">
+          <div className="mx-auto max-w-6xl">
+            <header className="flex items-center justify-between gap-3 px-5 py-4">
+              <div className="flex items-center gap-3">
+                {b.logo && <img src={b.logo} alt={company} className="h-12 w-24 object-contain" />}
+                <div>
+                  <p className="font-extrabold uppercase text-stone-900">{company}</p>
+                  <p className="text-sm text-stone-500">{relation(selected.rp_plants)?.name ?? ""}{relation(selected.rp_plants)?.municipality ? ` · ${relation(selected.rp_plants)?.municipality}, N.L.` : ""}</p>
+                </div>
               </div>
-              <button onClick={() => setSelected(null)} className="rounded-lg border bg-white px-3 py-2 text-sm font-semibold">
-                ✕ Cerrar
-              </button>
-            </div>
-            <div className="rounded-xl bg-[#c8102e] px-4 py-3 text-white">
-              <p className="text-lg font-extrabold uppercase">
-                Sueldo semanal: {weekly(selected) == null ? "No confirmado" : money.format(weekly(selected) as number)}
+              <div className="flex items-center gap-2">
+                <span className="hidden text-xs font-semibold uppercase tracking-widest text-stone-500 md:block">Recluta Pronto · Connect HR</span>
+                <button onClick={() => void share(selected.title)} className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white">Compartir</button>
+                <button onClick={() => setSelected(null)} className="rounded-lg border px-4 py-2 text-sm font-semibold">✕ Cerrar</button>
+              </div>
+            </header>
+            <section className="relative overflow-hidden" style={{ background: b.accent }}>
+              {b.hero && <img src={b.hero} alt={company} className="absolute inset-0 h-full w-full object-cover opacity-70" />}
+              <div className="absolute inset-0" style={{ background: `linear-gradient(90deg, ${b.accent}e6 0%, ${b.accent}99 45%, transparent 100%)` }} />
+              <div className="relative px-6 py-14 md:px-12 md:py-20">
+                <p className="mb-3 text-sm font-extrabold uppercase tracking-widest text-amber-300">
+                  {selected.status === "active" ? "Vacante activa · Contratación inmediata" : selected.status === "suspended" ? "Vacante detenida hasta nuevo aviso" : labels[selected.status] ?? selected.status}
+                </p>
+                <h2 className="max-w-2xl text-5xl font-extrabold leading-none text-white md:text-7xl">{selected.title}</h2>
+                <p className="mt-3 text-lg text-white/90">{company} · {relation(selected.rp_plants)?.municipality ?? "Nuevo León"}, N.L.</p>
+                <div className="mt-8 inline-block rounded-2xl bg-[#c8102e] px-6 py-4 text-white shadow-xl">
+                  <p className="text-sm font-bold uppercase tracking-wide">Sueldo semanal{selected.weekly_net != null ? " neto" : ""}</p>
+                  <p className="text-5xl font-extrabold">{weekly(selected) == null ? "Por confirmar" : money.format(weekly(selected) as number)}</p>
+                  <p className="text-sm opacity-90">{fmt(selected.daily_salary)} diarios{selected.salary_note ? ` · ${selected.salary_note}` : ""}</p>
+                </div>
+              </div>
+            </section>
+            {selected.status !== "active" && (
+              <p className="bg-amber-100 px-6 py-4 text-center font-semibold text-amber-900">
+                Reclutamiento detenido hasta nuevo aviso. Plazas por confirmar. No acudir a entrevistas ni puntos de reclutamiento sin confirmación.
               </p>
-              <p className="text-sm opacity-90">
-                Diario {fmt(selected.daily_salary)} · Base {fmt(selected.weekly_base)} · Bruto {fmt(selected.weekly_gross)} · Neto {fmt(selected.weekly_net)}
-              </p>
-              {selected.salary_note && <p className="mt-1 text-sm opacity-90">{selected.salary_note}</p>}
-            </div>
-            <section className="grid grid-cols-2 gap-2 text-sm md:grid-cols-4">
+            )}
+            <section className="grid grid-cols-2 divide-x border-b bg-white md:grid-cols-4">
               {[
-                ["Estado", labels[selected.status] ?? selected.status],
-                ["Escolaridad", selected.education ?? "No confirmada"],
-                ["Experiencia", selected.experience_months == null ? "No confirmada" : `${selected.experience_months} meses`],
-                ["Edad", selected.age_min == null && selected.age_max == null ? "No confirmada" : `${selected.age_min ?? "?"}–${selected.age_max ?? "?"} años`],
-                ["Plazas reportadas", selected.reported_openings ?? "No confirmadas"],
-                ["Última confirmación", selected.last_confirmed_on ?? "Pendiente"],
-                ["Categoría", selected.category ?? "No confirmada"],
-                ["Fecha del reporte", selected.openings_reported_on ?? "Pendiente"],
+                ["Edad", selected.age_min == null && selected.age_max == null ? "Por confirmar" : `${selected.age_min ?? "?"} a ${selected.age_max ?? "?"} años`],
+                ["Escolaridad", selected.education ?? "Por confirmar"],
+                ["Experiencia", selected.experience_months == null ? "Por confirmar" : selected.experience_months === 0 ? "Sin experiencia" : `Mín. ${selected.experience_months} meses`],
+                ["Plazas", selected.reported_openings == null ? "Por confirmar" : `${selected.reported_openings} reportadas`],
               ].map(([k, v]) => (
-                <div key={k} className="rounded-lg border bg-white px-3 py-2">
-                  <p className="text-xs text-stone-500">{k}</p>
-                  <p className="font-medium">{String(v)}</p>
+                <div key={k} className="px-5 py-4">
+                  <p className="text-xs font-bold uppercase tracking-wide text-stone-500">{k}</p>
+                  <p className="mt-1 font-bold text-stone-900">{String(v)}</p>
                 </div>
               ))}
             </section>
-            <Section title="Perfil" value={selected.profile_details} />
-            <Section title="Horarios y turnos" value={selected.schedule_details} />
-            <Section title="Compensación" value={selected.compensation_details} />
-            <Section title="Prestaciones" value={selected.benefits} />
-            <Section title="Transporte" value={selected.transport_details} />
-            <Section title="Documentos requeridos" value={selected.required_documents} />
-            <Section title="Proceso de contratación" value={selected.hiring_steps} />
-            <section className="rounded-xl border bg-white p-4">
-              <h3 className="mb-2 text-sm font-bold uppercase tracking-wide text-teal-800">Multimedia / Documentos</h3>
-              {assetsOf(selected.id).length === 0 ? (
-                <p className="text-sm text-stone-400">Sin multimedia registrada.</p>
-              ) : (
-                <div className="flex flex-wrap gap-2">
-                  {assetsOf(selected.id).map((a) =>
-                    a.url ? (
-                      <a key={a.storage_path + a.category} href={a.url} target="_blank" rel="noreferrer"
-                         className="rounded-lg border px-3 py-2 text-sm text-teal-800 shadow-sm">
-                        {a.mime_type?.includes("pdf") ? "📄" : "🖼️"} {a.title}
-                      </a>
-                    ) : (
-                      <span key={a.storage_path + a.category} className="rounded-lg border px-3 py-2 text-sm">{a.title}</span>
-                    ),
-                  )}
-                </div>
-              )}
-            </section>
+            <div className="space-y-4 bg-stone-50 px-5 py-6 md:px-10">
+              <Section title="Desglose de ingresos" value={{ diario: fmt(selected.daily_salary), base_semanal: fmt(selected.weekly_base), bruto_semanal: fmt(selected.weekly_gross), neto_semanal: fmt(selected.weekly_net), total_reportado: fmt(selected.weekly_reported_total) }} />
+              <Section title="Perfil requerido" value={selected.profile_details} />
+              <Section title="Horarios" value={selected.schedule_details} />
+              <Section title="Compensación y bonos" value={selected.compensation_details} />
+              <Section title="Prestaciones y beneficios" value={selected.benefits} />
+              <Section title="Transporte y acceso" value={selected.transport_details} />
+              <Section title="Documentos" value={selected.required_documents} />
+              <Section title="Proceso de contratación" value={selected.hiring_steps} />
+              <section className="rounded-xl border bg-white p-4">
+                <h3 className="mb-3 text-sm font-bold uppercase tracking-wide text-teal-800">Multimedia de la vacante</h3>
+                {images.length === 0 ? <p className="text-sm text-stone-400">Sin imágenes registradas.</p> : (
+                  <div className="grid gap-4 md:grid-cols-2">
+                    {images.map((a) => (
+                      <figure key={a.storage_path + a.category} className="overflow-hidden rounded-xl border">
+                        <img src={a.url} alt={a.title} className="max-h-[520px] w-full object-contain bg-stone-100" loading="lazy" />
+                        <figcaption className="flex items-center justify-between gap-2 px-3 py-2 text-sm">
+                          <span className="truncate">{a.title}</span>
+                          <span className="flex shrink-0 gap-2">
+                            <a href={a.url} target="_blank" rel="noreferrer" className="font-semibold text-teal-800">Ver</a>
+                            <button onClick={() => void share(a.title, a.url)} className="font-semibold text-emerald-700">Compartir</button>
+                          </span>
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                )}
+              </section>
+              <section className="rounded-xl border bg-white p-4">
+                <h3 className="mb-3 text-sm font-bold uppercase tracking-wide text-teal-800">Croquis y rutas en PDF</h3>
+                {pdfs.length === 0 ? <p className="text-sm text-stone-400">Sin PDF registrado.</p> : (
+                  <div className="space-y-4">
+                    {pdfs.map((a) => (
+                      <div key={a.storage_path + a.category}>
+                        <div className="mb-2 flex flex-wrap items-center gap-2">
+                          <a href={a.url} target="_blank" rel="noreferrer" className="rounded-lg bg-[#c8102e] px-5 py-3 font-bold text-white shadow">
+                            📄 Ver croquis / rutas PDF
+                          </a>
+                          <button onClick={() => void share(a.title, a.url)} className="rounded-lg bg-emerald-600 px-5 py-3 font-bold text-white shadow">Compartir PDF</button>
+                          <span className="text-sm text-stone-500">{a.title}</span>
+                        </div>
+                        <iframe title={a.title} src={a.url} className="h-[560px] w-full rounded-xl border bg-stone-100" />
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </section>
+            </div>
           </div>
         </div>
-      )}
+        );
+      })()}
     </main>
   );
 }
