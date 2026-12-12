@@ -21,6 +21,21 @@ const badge: Record<string, string> = {
 };
 const money = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN" });
 const pageSize = 20;
+const brand = (name: string) => {
+  const n = name.toLowerCase();
+  if (n.includes("aam")) return { logo: "/logos/aam.png", accent: "#c8102e" };
+  if (n.includes("abb")) return { logo: "/logos/abb.png", accent: "#ff000f" };
+  if (n.includes("afl")) return { logo: "/logos/afl.png", accent: "#0057a8" };
+  if (n.includes("cadrex")) return { logo: "/logos/cadrex.png", accent: "#7c3aed" };
+  if (n.includes("conmet")) return { logo: "/logos/conmet.png", accent: "#003da5" };
+  if (n.includes("corning")) return { logo: "/logos/corning.png", accent: "#00539b" };
+  if (n.includes("curtidos")) return { logo: "/logos/curtidos.png", accent: "#8a5a2b" };
+  if (n.includes("farmacia")) return { logo: "/logos/farmacias.png", accent: "#0072bc" };
+  if (n.includes("hisense")) return { logo: "/logos/hisense.png", accent: "#009a8c" };
+  if (n.includes("yusung")) return { logo: "/logos/yusung.png", accent: "#1b3a6b" };
+  return { logo: "", accent: "#0f766e" };
+};
+
 
 type Asset = { job_id: number; title: string; category: string; storage_path: string; mime_type: string; url?: string };
 type Relation = { name?: string | null; municipality?: string | null };
@@ -171,12 +186,10 @@ function VacanciesContent() {
               const w = weekly(job);
               const assets = assetsOf(job.id);
               return (
-                <article key={job.id} className="flex flex-col rounded-2xl border bg-white p-5 shadow-sm">
+                <article key={job.id} className="flex flex-col rounded-2xl border bg-white p-5 shadow-sm" style={{ borderTop: `5px solid ${brand(company).accent}` }}>
                   <div className="mb-3 flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-lg border bg-stone-50 text-sm font-bold text-teal-800">
-                        {company.charAt(0)}
-                      </span>
+                      {brand(company).logo ? <img src={brand(company).logo} alt={company} className="h-10 w-14 rounded-lg border bg-white object-contain p-1" /> : <span className="flex h-9 w-9 items-center justify-center rounded-lg border bg-stone-50 text-sm font-bold">{company.charAt(0)}</span>}
                       <span className="text-xs font-semibold uppercase tracking-wide text-stone-500">{company}</span>
                     </div>
                     <span className={`rounded-md px-2 py-1 text-[11px] font-bold uppercase ${badge[job.status] ?? "bg-stone-400 text-white"}`}>
