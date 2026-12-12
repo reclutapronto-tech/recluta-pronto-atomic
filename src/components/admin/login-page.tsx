@@ -18,7 +18,7 @@ import { useConfigurationContext } from "@/components/atomic-crm/root/Configurat
  * @see {@link https://marmelab.com/shadcn-admin-kit/docs/security Security documentation}
  */
 export const LoginPage = (props: { redirectTo?: string }) => {
-const rpResidualTranslate = useRpResidualTranslate();
+  const rpResidualTranslate = useRpResidualTranslate();
 
   const { darkModeLogo, title } = useConfigurationContext();
   const { redirectTo } = props;
@@ -68,7 +68,9 @@ const rpResidualTranslate = useRpResidualTranslate();
         <div className="flex flex-col justify-center w-full p-4 lg:p-8">
           <div className="w-full space-y-6 lg:mx-auto lg:w-[350px]">
             <div className="text-center">
-              <h1 className="text-2xl font-semibold tracking-tight">{rpResidualTranslate("ra.auth.sign_in", { _: "Sign in" })}</h1>
+              <h1 className="text-2xl font-semibold tracking-tight">
+                {rpResidualTranslate("ra.auth.sign_in", { _: "Sign in" })}
+              </h1>
             </div>
             <Form className="space-y-8" onSubmit={handleSubmit}>
               <TextInput
@@ -78,7 +80,9 @@ const rpResidualTranslate = useRpResidualTranslate();
                 validate={required()}
               />
               <TextInput
-                label={rpResidualTranslate("ra.auth.password", { _: "Password" })}
+                label={rpResidualTranslate("ra.auth.password", {
+                  _: "Password",
+                })}
                 source="password"
                 type="password"
                 validate={required()}
@@ -96,7 +100,9 @@ const rpResidualTranslate = useRpResidualTranslate();
               to={"/forgot-password"}
               className="block text-sm text-center hover:underline"
             >
-              {rpResidualTranslate("ra-supabase.auth.forgot_password", { _: "Forgot your password?" })}
+              {rpResidualTranslate("ra-supabase.auth.forgot_password", {
+                _: "Forgot your password?",
+              })}
             </Link>
           </div>
         </div>

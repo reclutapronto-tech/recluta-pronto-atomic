@@ -34,7 +34,7 @@ export type UserMenuProps = {
  * @see {@link https://marmelab.com/shadcn-admin-kit/docs/usermenu UserMenu documentation}
  */
 export function UserMenu({ children }: UserMenuProps) {
-const rpResidualTranslate = useRpResidualTranslate();
+  const rpResidualTranslate = useRpResidualTranslate();
 
   const authProvider = useAuthProvider();
   const { data: identity } = useGetIdentity();
@@ -79,7 +79,9 @@ const rpResidualTranslate = useRpResidualTranslate();
           {Children.count(children) > 0 && <DropdownMenuSeparator />}
           <DropdownMenuItem onClick={() => logout()} className="cursor-pointer">
             <LogOut />
-            <Translate i18nKey="ra.auth.logout">{rpResidualTranslate("ra.auth.logout", { _: "Log out" })}</Translate>
+            <Translate i18nKey="ra.auth.logout">
+              {rpResidualTranslate("ra.auth.logout", { _: "Log out" })}
+            </Translate>
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

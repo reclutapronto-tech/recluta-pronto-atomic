@@ -20,7 +20,7 @@ import type { HtmlHTMLAttributes, ErrorInfo } from "react";
  * @see {@link https://marmelab.com/shadcn-admin-kit/docs/error Error documentation}
  */
 export const Error = (props: InternalErrorProps & {}) => {
-const rpResidualTranslate = useRpResidualTranslate();
+  const rpResidualTranslate = useRpResidualTranslate();
 
   const { error, errorInfo, resetErrorBoundary, ...rest } = props;
 
@@ -59,7 +59,9 @@ const rpResidualTranslate = useRpResidualTranslate();
           </Accordion>
 
           <p className="text-center ">
-            {rpResidualTranslate("rp_residual.text_15", { _: "Need help with this error? Try the following:" })}
+            {rpResidualTranslate("rp_residual.text_15", {
+              _: "Need help with this error? Try the following:",
+            })}
           </p>
           <div>
             <ul className="list-disc">
@@ -69,7 +71,9 @@ const rpResidualTranslate = useRpResidualTranslate();
                   className="text-primary underline-offset-4 hover:underline"
                   href="https://marmelab.com/shadcn-admin-kit/docs"
                 >
-                  {rpResidualTranslate("rp_residual.text_17", { _: "shadcn-admin-kit documentation" })}
+                  {rpResidualTranslate("rp_residual.text_17", {
+                    _: "shadcn-admin-kit documentation",
+                  })}
                 </a>
               </li>
               <li>
@@ -80,10 +84,14 @@ const rpResidualTranslate = useRpResidualTranslate();
                 >
                   StackOverflow
                 </a>{" "}
-                {rpResidualTranslate("rp_residual.text_20", { _: "for community answers" })}
+                {rpResidualTranslate("rp_residual.text_20", {
+                  _: "for community answers",
+                })}
               </li>
               <li>
-                {rpResidualTranslate("rp_residual.text_21", { _: "Get help from the core team via" })}{" "}
+                {rpResidualTranslate("rp_residual.text_21", {
+                  _: "Get help from the core team via",
+                })}{" "}
                 <a
                   className="text-primary underline-offset-4 hover:underline"
                   href="https://marmelab.com/shadcn-admin-kit/"

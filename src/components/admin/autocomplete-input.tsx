@@ -92,7 +92,7 @@ export const AutocompleteInput = (
         React.ReactNode | ((option: any | undefined) => React.ReactNode);
     } & Pick<PopoverPrimitive.Root.Props, "modal">,
 ) => {
-const rpResidualTranslate = useRpResidualTranslate();
+  const rpResidualTranslate = useRpResidualTranslate();
 
   const {
     clearable = false,
@@ -268,7 +268,9 @@ const rpResidualTranslate = useRpResidualTranslate();
             {/* We handle the filtering ourselves */}
             <Command shouldFilter={!isFromReference}>
               <CommandInput
-                placeholder={rpResidualTranslate("rp_residual.text_1", { _: "Search..." })}
+                placeholder={rpResidualTranslate("rp_residual.text_1", {
+                  _: "Search...",
+                })}
                 value={filterValue}
                 onValueChange={(filter) => {
                   setFilterValue(filter);
@@ -283,7 +285,11 @@ const rpResidualTranslate = useRpResidualTranslate();
                 }}
               />
               <CommandList ref={listRef}>
-                <CommandEmpty>{rpResidualTranslate("rp_residual.text_2", { _: "No matching item found." })}</CommandEmpty>
+                <CommandEmpty>
+                  {rpResidualTranslate("rp_residual.text_2", {
+                    _: "No matching item found.",
+                  })}
+                </CommandEmpty>
                 <CommandGroup>
                   {finalChoices.map((choice) => {
                     const isCreateItem =

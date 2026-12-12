@@ -1,5 +1,6 @@
-import { useTranslate as useRpResidualTranslate } from "ra-core";
 "use client"
+
+import { useTranslate as useRpResidualTranslate } from "ra-core"
 
 import * as React from "react"
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
@@ -48,7 +49,7 @@ function DialogContent({
 }: DialogPrimitive.Popup.Props & {
   showCloseButton?: boolean
 }) {
-const rpResidualTranslate = useRpResidualTranslate();
+  const rpResidualTranslate = useRpResidualTranslate()
 
   return (
     <DialogPortal>
@@ -74,7 +75,9 @@ const rpResidualTranslate = useRpResidualTranslate();
             }
           >
             <XIcon />
-            <span className="sr-only">{rpResidualTranslate("ra.action.close", { _: "Close" })}</span>
+            <span className="sr-only">
+              {rpResidualTranslate("ra.action.close", { _: "Close" })}
+            </span>
           </DialogPrimitive.Close>
         )}
       </DialogPrimitive.Popup>
@@ -100,7 +103,7 @@ function DialogFooter({
 }: React.ComponentProps<"div"> & {
   showCloseButton?: boolean
 }) {
-const rpResidualTranslate = useRpResidualTranslate();
+  const rpResidualTranslate = useRpResidualTranslate()
 
   return (
     <div

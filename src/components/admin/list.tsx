@@ -101,7 +101,7 @@ export interface ListProps<RecordType extends RaRecord = RaRecord>
 export const ListView = <RecordType extends RaRecord = RaRecord>(
   props: ListViewProps<RecordType>,
 ) => {
-const rpResidualTranslate = useRpResidualTranslate();
+  const rpResidualTranslate = useRpResidualTranslate();
 
   const {
     disableBreadcrumb,
@@ -136,7 +136,9 @@ const rpResidualTranslate = useRpResidualTranslate();
           {hasDashboard && (
             <BreadcrumbItem>
               <LinkBase to="/">
-                <Translate i18nKey="ra.page.dashboard">{rpResidualTranslate("rp_residual.text_25", { _: "Home" })}</Translate>
+                <Translate i18nKey="ra.page.dashboard">
+                  {rpResidualTranslate("rp_residual.text_25", { _: "Home" })}
+                </Translate>
               </LinkBase>
             </BreadcrumbItem>
           )}

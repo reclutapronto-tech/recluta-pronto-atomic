@@ -287,11 +287,13 @@ const isPromise = (value: any): value is Promise<any> =>
   value && typeof value.then === "function";
 
 const DataTableEmpty = () => {
-const rpResidualTranslate = useRpResidualTranslate();
+  const rpResidualTranslate = useRpResidualTranslate();
 
   return (
     <Alert>
-      <AlertDescription>{rpResidualTranslate("rp_residual.text_13", { _: "No results found." })}</AlertDescription>
+      <AlertDescription>
+        {rpResidualTranslate("rp_residual.text_13", { _: "No results found." })}
+      </AlertDescription>
     </Alert>
   );
 };
