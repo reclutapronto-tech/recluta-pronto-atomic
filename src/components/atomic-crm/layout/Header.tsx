@@ -23,6 +23,8 @@ const Header = () => {
     currentPath = "/contacts";
   } else if (matchPath("/companies/*", location.pathname)) {
     currentPath = "/companies";
+  } else if (matchPath("/vacantes/*", location.pathname)) {
+    currentPath = "/vacantes";
   } else if (matchPath("/deals/*", location.pathname)) {
     currentPath = "/deals";
   } else {
@@ -72,6 +74,13 @@ const Header = () => {
                     to="/companies"
                     isActive={currentPath === "/companies"}
                   />
+                  <CanAccess resource="rp_jobs" action="list">
+                    <NavigationTab
+                      label="Vacantes"
+                      to="/vacantes"
+                      isActive={currentPath === "/vacantes"}
+                    />
+                  </CanAccess>
                   <NavigationTab
                     label={translate("resources.deals.name", {
                       smart_count: 2,
