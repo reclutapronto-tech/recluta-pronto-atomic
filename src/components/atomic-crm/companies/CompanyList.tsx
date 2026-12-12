@@ -11,7 +11,22 @@ import { TopToolbar } from "../layout/TopToolbar";
 import { getSupabaseClient } from "../providers/supabase/supabase";
 import { CompanyEmpty } from "./CompanyEmpty";
 import { CompanyListFilter } from "./CompanyListFilter";
-const colors = ["bg-emerald-200","bg-teal-200","bg-sky-200","bg-rose-200","bg-amber-200","bg-violet-200"];
+
+const brand = (name: string) => {
+  const n = name.toLowerCase();
+  if (n.includes("aam")) return { logo: "/logos/aam.png", accent: "#c8102e" };
+  if (n.includes("abb")) return { logo: "/logos/abb.png", accent: "#ff000f" };
+  if (n.includes("afl")) return { logo: "/logos/afl.png", accent: "#0057a8" };
+  if (n.includes("cadrex")) return { logo: "/logos/cadrex.png", accent: "#7c3aed" };
+  if (n.includes("conmet")) return { logo: "/logos/conmet.png", accent: "#003da5" };
+  if (n.includes("corning")) return { logo: "/logos/corning.png", accent: "#00539b" };
+  if (n.includes("curtidos")) return { logo: "/logos/curtidos.png", accent: "#8a5a2b" };
+  if (n.includes("farmacia")) return { logo: "/logos/farmacias.png", accent: "#0072bc" };
+  if (n.includes("hisense")) return { logo: "/logos/hisense.png", accent: "#009a8c" };
+  if (n.includes("yusung")) return { logo: "/logos/yusung.png", accent: "#1b3a6b" };
+  return { logo: "", accent: "#0f766e" };
+};
+
 function CompanyGrid() {
   const { data } = useListContext();
   const { data: extra } = useQuery({
@@ -43,10 +58,10 @@ function CompanyGrid() {
           const plants = extra?.plantCount.get(c.id) ?? 0;
           const mun = extra?.municipality.get(c.id);
           return (
-            <article key={c.id} className="rounded-2xl border bg-white p-5 shadow-sm">
+            <article key={c.id} className="rounded-2xl border bg-white p-5 shadow-sm" style={{ borderTop: `5px solid ${brand(String(c.name)).accent}` }}>
               <div className="mb-2 flex items-start justify-between gap-2">
                 <div className="flex items-center gap-3">
-                  <span className={`flex h-11 w-11 items-center justify-center rounded-full text-lg font-bold text-stone-800 ${colors[i % colors.length]}`}>{String(c.name ?? "?").charAt(0)}</span>
+                  {brand(String(c.name)).logo ? <img src={brand(String(c.name)).logo} alt={c.name} className="h-12 w-16 rounded-lg border bg-white object-contain p-1" /> : <span className="flex h-11 w-11 items-center justify-center rounded-full bg-teal-200 text-lg font-bold">{String(c.name ?? "?").charAt(0)}</span>}
                   <div>
                     <h2 className="font-bold text-stone-900">{c.name}</h2>
                     <p className="text-sm text-stone-500">{c.sector ?? "Sector por confirmar"}{mun ? ` · ${mun}, N.L.` : ""}</p>
