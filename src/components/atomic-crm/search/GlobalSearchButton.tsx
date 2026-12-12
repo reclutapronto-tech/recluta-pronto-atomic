@@ -220,7 +220,7 @@ export const GlobalSearchDialog = ({
   onOpenChange: (open: boolean) => void;
   inputRef?: RefObject<HTMLInputElement | null>;
 }) => {
-const rpResidualTranslate = useRpResidualTranslate();
+  const rpResidualTranslate = useRpResidualTranslate();
 
   const translate = useTranslate();
   const navigate = useNavigate();
@@ -313,7 +313,9 @@ const rpResidualTranslate = useRpResidualTranslate();
           {searchInput}
           <DrawerClose render={<Button variant="ghost" size="icon-lg" />}>
             <XIcon className="size-5" />
-            <span className="sr-only">{rpResidualTranslate("ra.action.close", { _: "Close" })}</span>
+            <span className="sr-only">
+              {rpResidualTranslate("ra.action.close", { _: "Close" })}
+            </span>
           </DrawerClose>
         </div>
       ) : (

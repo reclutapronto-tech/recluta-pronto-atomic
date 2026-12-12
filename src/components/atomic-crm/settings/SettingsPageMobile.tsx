@@ -95,7 +95,7 @@ const ChangePasswordButton = () => {
 };
 
 export const SettingsPageMobile = () => {
-const rpResidualTranslate = useRpResidualTranslate();
+  const rpResidualTranslate = useRpResidualTranslate();
 
   const translate = useTranslate();
   const authProvider = useAuthProvider();
@@ -128,7 +128,9 @@ const rpResidualTranslate = useRpResidualTranslate();
               onClick={() => logout()}
             >
               <LogOut className="size-5 mr-3" />
-              <Translate i18nKey="ra.auth.logout">{rpResidualTranslate("ra.auth.logout", { _: "Log out" })}</Translate>
+              <Translate i18nKey="ra.auth.logout">
+                {rpResidualTranslate("ra.auth.logout", { _: "Log out" })}
+              </Translate>
             </Button>
           </div>
         </div>

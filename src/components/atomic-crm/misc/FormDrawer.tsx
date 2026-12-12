@@ -30,7 +30,7 @@ export const FormDrawer = ({
   onOpenChange,
   children,
 }: FormDrawerProps) => {
-const rpResidualTranslate = useRpResidualTranslate();
+  const rpResidualTranslate = useRpResidualTranslate();
 
   const popupRef = useRef<HTMLDivElement>(null);
 
@@ -65,7 +65,9 @@ const rpResidualTranslate = useRpResidualTranslate();
             }
           >
             <XIcon className="size-5" />
-            <span className="sr-only">{rpResidualTranslate("ra.action.close", { _: "Close" })}</span>
+            <span className="sr-only">
+              {rpResidualTranslate("ra.action.close", { _: "Close" })}
+            </span>
           </DrawerClose>
         </DrawerContent>
       </DrawerVirtualKeyboardProvider>

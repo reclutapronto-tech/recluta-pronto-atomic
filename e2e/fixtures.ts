@@ -217,6 +217,7 @@ const dismissToast = async (page: Page, content: string) => {
 };
 
 export const test = base.extend<{
+  uiLocale: "en" | "default";
   resetDb: void;
   createUser: typeof createUser;
   createSales: typeof createSales;
@@ -226,6 +227,15 @@ export const test = base.extend<{
   menu: ReturnType<typeof getMenuMethod>;
   dismissToast: (content: string) => Promise<void>;
 }>({
+  uiLocale: ["en", { option: true }],
+  page: async ({ page, uiLocale }, runPage) => {
+    if (uiLocale === "en") {
+      await page.addInitScript(() => {
+        localStorage.setItem("RaStoreCRM.locale", JSON.stringify("en"));
+      });
+    }
+    await runPage(page);
+  },
   resetDb: [
     // The first argument to a Playwright fixture function must use object destructuring ({}) — _ is not allowed.
     // Playwright uses this to statically analyze which fixtures are requested.

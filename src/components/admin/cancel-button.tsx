@@ -30,7 +30,7 @@ import { Button } from "../ui/button";
  * );
  */
 export function CancelButton(props: React.ComponentProps<"button">) {
-const rpResidualTranslate = useRpResidualTranslate();
+  const rpResidualTranslate = useRpResidualTranslate();
 
   const navigate = useNavigate();
   return (
@@ -42,7 +42,9 @@ const rpResidualTranslate = useRpResidualTranslate();
       {...props}
     >
       <CircleX />
-      <Translate i18nKey="ra.action.cancel">{rpResidualTranslate("ra.action.cancel", { _: "Cancel" })}</Translate>
+      <Translate i18nKey="ra.action.cancel">
+        {rpResidualTranslate("ra.action.cancel", { _: "Cancel" })}
+      </Translate>
     </Button>
   );
 }

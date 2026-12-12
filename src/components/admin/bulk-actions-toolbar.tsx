@@ -53,7 +53,7 @@ export const BulkActionsToolbar = ({
 }: {
   children?: ReactNode;
 }) => {
-const rpResidualTranslate = useRpResidualTranslate();
+  const rpResidualTranslate = useRpResidualTranslate();
 
   const { selectedIds, onUnselectItems } = useListContext();
   if (!selectedIds?.length) {
@@ -78,7 +78,8 @@ const rpResidualTranslate = useRpResidualTranslate();
             i18nKey="ra.action.bulk_actions"
             options={{ smart_count: selectedIds.length }}
           >
-            {selectedIds.length} {rpResidualTranslate("rp_residual.text_7", { _: "rows selected" })}
+            {selectedIds.length}{" "}
+            {rpResidualTranslate("rp_residual.text_7", { _: "rows selected" })}
           </Translate>
         </span>
       </div>

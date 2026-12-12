@@ -1,4 +1,7 @@
-import { residualEnglishMessages, residualSpanishMessages } from "./residualUiMessages";
+import {
+  residualEnglishMessages,
+  residualSpanishMessages,
+} from "./residualUiMessages";
 import { spanishReactAdminMessages } from "./spanishReactAdminMessages";
 import { spanishSupabaseMessages } from "./spanishSupabaseMessages";
 
@@ -64,25 +67,26 @@ const frenchCatalog = mergeTranslations(
 );
 
 const spanishCatalog = mergeTranslations(
-    englishCatalog,
-    spanishReactAdminMessages,
-    spanishSupabaseMessages,
-    {
-        "ra-supabase": {
-            auth: {
-                password_reset: "Revisa tu correo para restablecer tu contraseña.",
-            },
-            oauth: {
-                authorize: "Autorizar aplicación",
-                authorize_details: "Esta aplicación solicita acceso a tu cuenta.",
-                access_scope: "Podrá consultar y modificar tus datos con los mismos permisos que tu cuenta.",
-                approved: "Autorización aprobada",
-                close_tab: "Ya puedes cerrar esta pestaña.",
-                no_request: "No se encontró una solicitud de autorización",
-            },
-        },
+  englishCatalog,
+  spanishReactAdminMessages,
+  spanishSupabaseMessages,
+  {
+    "ra-supabase": {
+      auth: {
+        password_reset: "Revisa tu correo para restablecer tu contraseña.",
+      },
+      oauth: {
+        authorize: "Autorizar aplicación",
+        authorize_details: "Esta aplicación solicita acceso a tu cuenta.",
+        access_scope:
+          "Podrá consultar y modificar tus datos con los mismos permisos que tu cuenta.",
+        approved: "Autorización aprobada",
+        close_tab: "Ya puedes cerrar esta pestaña.",
+        no_request: "No se encontró una solicitud de autorización",
+      },
     },
-    spanishCrmMessages,
+  },
+  spanishCrmMessages,
   residualSpanishMessages,
 );
 

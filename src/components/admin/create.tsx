@@ -80,7 +80,7 @@ export const CreateView = ({
   children,
   className,
 }: CreateViewProps) => {
-const rpResidualTranslate = useRpResidualTranslate();
+  const rpResidualTranslate = useRpResidualTranslate();
 
   const context = useCreateContext();
 
@@ -106,7 +106,9 @@ const rpResidualTranslate = useRpResidualTranslate();
           {hasDashboard && (
             <BreadcrumbItem>
               <LinkBase to="/">
-                <Translate i18nKey="ra.page.dashboard">{rpResidualTranslate("rp_residual.text_11", { _: "Home" })}</Translate>
+                <Translate i18nKey="ra.page.dashboard">
+                  {rpResidualTranslate("rp_residual.text_11", { _: "Home" })}
+                </Translate>
               </LinkBase>
             </BreadcrumbItem>
           )}
@@ -114,7 +116,9 @@ const rpResidualTranslate = useRpResidualTranslate();
             <LinkBase to={listLink}>{listLabel}</LinkBase>
           </BreadcrumbItem>
           <BreadcrumbPage>
-            <Translate i18nKey="ra.action.create">{rpResidualTranslate("ra.action.create", { _: "Create" })}</Translate>
+            <Translate i18nKey="ra.action.create">
+              {rpResidualTranslate("ra.action.create", { _: "Create" })}
+            </Translate>
           </BreadcrumbPage>
         </Breadcrumb>
       )}

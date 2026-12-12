@@ -117,7 +117,7 @@ export const ShowView = ({
   emptyWhileLoading,
   title,
 }: ShowViewProps) => {
-const rpResidualTranslate = useRpResidualTranslate();
+  const rpResidualTranslate = useRpResidualTranslate();
 
   const context = useShowContext();
 
@@ -155,7 +155,9 @@ const rpResidualTranslate = useRpResidualTranslate();
           {hasDashboard && (
             <BreadcrumbItem>
               <LinkBase to="/">
-                <Translate i18nKey="ra.page.dashboard">{rpResidualTranslate("rp_residual.text_37", { _: "Home" })}</Translate>
+                <Translate i18nKey="ra.page.dashboard">
+                  {rpResidualTranslate("rp_residual.text_37", { _: "Home" })}
+                </Translate>
               </LinkBase>
             </BreadcrumbItem>
           )}

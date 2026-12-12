@@ -88,7 +88,7 @@ export const EditView = ({
   className,
   children,
 }: EditViewProps) => {
-const rpResidualTranslate = useRpResidualTranslate();
+  const rpResidualTranslate = useRpResidualTranslate();
 
   const context = useEditContext();
 
@@ -123,7 +123,9 @@ const rpResidualTranslate = useRpResidualTranslate();
           {hasDashboard && (
             <BreadcrumbItem>
               <LinkBase to="/">
-                <Translate i18nKey="ra.page.dashboard">{rpResidualTranslate("rp_residual.text_14", { _: "Home" })}</Translate>
+                <Translate i18nKey="ra.page.dashboard">
+                  {rpResidualTranslate("rp_residual.text_14", { _: "Home" })}
+                </Translate>
               </LinkBase>
             </BreadcrumbItem>
           )}

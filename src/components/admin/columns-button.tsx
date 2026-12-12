@@ -128,7 +128,7 @@ export interface ColumnsButtonProps extends ComponentProps<typeof Button> {
  * @see ColumnsButton
  */
 export const ColumnsSelector = ({ children }: ColumnsSelectorProps) => {
-const rpResidualTranslate = useRpResidualTranslate();
+  const rpResidualTranslate = useRpResidualTranslate();
 
   const translate = useTranslate();
   const { storeKey, defaultHiddenColumns } = useDataTableStoreContext();
@@ -187,7 +187,9 @@ const rpResidualTranslate = useRpResidualTranslate();
             <button
               onClick={() => setColumnFilter("")}
               className="absolute right-8 top-2 h-4 w-4 text-muted-foreground"
-              aria-label={rpResidualTranslate("rp_residual.text_9", { _: "Clear" })}
+              aria-label={rpResidualTranslate("rp_residual.text_9", {
+                _: "Clear",
+              })}
             >
               ×
             </button>

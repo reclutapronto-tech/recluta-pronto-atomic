@@ -45,7 +45,7 @@ export const ListPagination = ({
   rowsPerPageOptions?: number[];
   className?: string;
 }) => {
-const rpResidualTranslate = useRpResidualTranslate();
+  const rpResidualTranslate = useRpResidualTranslate();
 
   const translate = useTranslate();
   const {

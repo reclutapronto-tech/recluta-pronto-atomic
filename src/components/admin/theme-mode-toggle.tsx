@@ -19,7 +19,7 @@ import { useTheme } from "@/components/admin/use-theme";
  * @see {@link https://marmelab.com/shadcn-admin-kit/docs/thememodetoggle ThemeModeToggle documentation}
  */
 export function ThemeModeToggle() {
-const rpResidualTranslate = useRpResidualTranslate();
+  const rpResidualTranslate = useRpResidualTranslate();
 
   const { theme, setTheme } = useTheme();
 
@@ -36,7 +36,9 @@ const rpResidualTranslate = useRpResidualTranslate();
       >
         <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
         <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-        <span className="sr-only">{rpResidualTranslate("rp_residual.text_40", { _: "Toggle theme" })}</span>
+        <span className="sr-only">
+          {rpResidualTranslate("rp_residual.text_40", { _: "Toggle theme" })}
+        </span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem onClick={() => setTheme("light")}>

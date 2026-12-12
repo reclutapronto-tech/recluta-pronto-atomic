@@ -5,7 +5,7 @@ import { ChevronLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export const MobileBackButton = (props: { resource?: string; to?: string }) => {
-const rpResidualTranslate = useRpResidualTranslate();
+  const rpResidualTranslate = useRpResidualTranslate();
 
   const resource = useResourceContext(props);
   const navigate = useNavigate();
@@ -30,7 +30,10 @@ const rpResidualTranslate = useRpResidualTranslate();
       }}
     >
       <ChevronLeft className="size-6" />
-      <span className="sr-only">{rpResidualTranslate("rp_residual.text_131", { _: "Back" })}{to ? "" : " to list"}</span>
+      <span className="sr-only">
+        {rpResidualTranslate("rp_residual.text_131", { _: "Back" })}
+        {to ? "" : " to list"}
+      </span>
     </Button>
   );
 };

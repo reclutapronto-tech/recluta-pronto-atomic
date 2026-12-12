@@ -47,7 +47,8 @@ export const spanishCrmMessages = {
       followed_by_you: "Seguimiento por ti",
       no_contacts: "Sin candidatos",
       nb_contacts: "%{smart_count} candidato |||| %{smart_count} candidatos",
-      nb_deals: "%{smart_count} contratación |||| %{smart_count} contrataciones",
+      nb_deals:
+        "%{smart_count} contratación |||| %{smart_count} contrataciones",
       sizes: {
         one_employee: "1 empleado",
         two_to_nine_employees: "2-9 empleados",
@@ -115,19 +116,28 @@ export const spanishCrmMessages = {
       import: { title: "Importar candidatos" },
       inputs: {
         genders: { male: "Él", female: "Ella", nonbinary: "Elle" },
-        personal_info_types: { work: "Trabajo", home: "Personal", other: "Otro" },
+        personal_info_types: {
+          work: "Trabajo",
+          home: "Personal",
+          other: "Otro",
+        },
       },
       list: { error_loading: "Error al cargar los candidatos" },
       show: { error_loading: "Error al cargar el candidato" },
       bulk_tag: {
         action: "Etiquetar",
         back: "Volver a las etiquetas",
-        create_description: "Crea una etiqueta y aplícala a los candidatos seleccionados.",
-        description: "Elige una etiqueta existente o crea una nueva para los candidatos seleccionados.",
-        empty: "Aún no hay etiquetas. Crea una para etiquetar los candidatos seleccionados.",
+        create_description:
+          "Crea una etiqueta y aplícala a los candidatos seleccionados.",
+        description:
+          "Elige una etiqueta existente o crea una nueva para los candidatos seleccionados.",
+        empty:
+          "Aún no hay etiquetas. Crea una para etiquetar los candidatos seleccionados.",
         error: "No se pudo agregar la etiqueta a los candidatos",
-        removed: "Etiqueta eliminada de %{smart_count} candidato |||| Etiqueta eliminada de %{smart_count} candidatos",
-        success: "Etiqueta agregada a %{smart_count} candidato |||| Etiqueta agregada a %{smart_count} candidatos",
+        removed:
+          "Etiqueta eliminada de %{smart_count} candidato |||| Etiqueta eliminada de %{smart_count} candidatos",
+        success:
+          "Etiqueta agregada a %{smart_count} candidato |||| Etiqueta agregada a %{smart_count} candidatos",
         title: "Agregar etiqueta a candidatos",
       },
       merge: {
@@ -138,11 +148,13 @@ export const spanishCrmMessages = {
         error: "No se pudieron combinar los candidatos",
         merging: "Combinando...",
         no_additional_data: "No hay datos adicionales para combinar",
-        select_target: "Selecciona un candidato con el que combinar este registro",
+        select_target:
+          "Selecciona un candidato con el que combinar este registro",
         success: "Candidatos combinados correctamente",
         target_contact: "Candidato de destino (se conservará)",
         title: "Combinar candidato",
-        warning_description: "Todos los datos se transferirán al segundo candidato. Esta acción no se puede deshacer.",
+        warning_description:
+          "Todos los datos se transferirán al segundo candidato. Esta acción no se puede deshacer.",
         warning_title: "Advertencia: operación irreversible",
         what_will_be_merged: "Se combinará lo siguiente:",
       },
@@ -158,7 +170,8 @@ export const spanishCrmMessages = {
         tasks: "Seguimientos",
       },
       hot: {
-        empty_change_status: 'Cambia el estado de un candidato agregando una nota y haciendo clic en "Mostrar opciones".',
+        empty_change_status:
+          'Cambia el estado de un candidato agregando una nota y haciendo clic en "Mostrar opciones".',
         empty_hint: 'Aquí aparecerán los candidatos con estado "Prioritario".',
         title: "Candidatos prioritarios",
       },
@@ -245,7 +258,10 @@ export const spanishCrmMessages = {
         show_options: "Mostrar opciones",
       },
       actions: { attach_document: "Adjuntar documento" },
-      validation: { note_or_attachment_required: "Se requiere una nota o un archivo adjunto" },
+      validation: {
+        note_or_attachment_required:
+          "Se requiere una nota o un archivo adjunto",
+      },
     },
     sales: {
       name: "Usuario |||| Usuarios",
@@ -260,7 +276,8 @@ export const spanishCrmMessages = {
       },
       create: {
         error: "Ocurrió un error al crear el usuario.",
-        success: "Usuario creado. Recibirá un correo electrónico para establecer su contraseña.",
+        success:
+          "Usuario creado. Recibirá un correo electrónico para establecer su contraseña.",
         title: "Crear un nuevo usuario",
       },
       edit: {
@@ -302,7 +319,8 @@ export const spanishCrmMessages = {
         edit_for: "Editar seguimiento de %{name}",
       },
       empty: "Aún no hay seguimientos",
-      empty_list_hint: "Aquí aparecerán los seguimientos agregados a tus candidatos.",
+      empty_list_hint:
+        "Aquí aparecerán los seguimientos agregados a tus candidatos.",
       filters: {
         later: "Más adelante",
         overdue: "Vencidos",
@@ -333,13 +351,16 @@ export const spanishCrmMessages = {
       first_name: "Nombre",
       last_name: "Apellidos",
       confirm_password: "Confirmar contraseña",
-      confirmation_required: "Abre el enlace que acabamos de enviarte por correo electrónico para confirmar tu cuenta.",
-      recovery_email_sent: "Si eres un usuario registrado, recibirás en breve un correo de recuperación de contraseña.",
+      confirmation_required:
+        "Abre el enlace que acabamos de enviarte por correo electrónico para confirmar tu cuenta.",
+      recovery_email_sent:
+        "Si eres un usuario registrado, recibirás en breve un correo de recuperación de contraseña.",
       sign_in_failed: "No se pudo iniciar sesión.",
       sign_in_google_workspace: "Iniciar sesión con Google Workspace",
       signup: {
         create_account: "Crear cuenta",
-        create_first_user: "Crea la primera cuenta de usuario para completar la configuración.",
+        create_first_user:
+          "Crea la primera cuenta de usuario para completar la configuración.",
         creating: "Creando...",
         initial_user_created: "Usuario inicial creado correctamente",
       },
@@ -395,28 +416,34 @@ export const spanishCrmMessages = {
     },
     data_import: {
       button: "Importar CSV",
-      complete: "Importación finalizada. Se importaron %{importCount} registros, con %{errorCount} errores",
+      complete:
+        "Importación finalizada. Se importaron %{importCount} registros, con %{errorCount} errores",
       csv_file: "Archivo CSV",
-      error: "No se pudo importar este archivo. Asegúrate de proporcionar un CSV válido.",
+      error:
+        "No se pudo importar este archivo. Asegúrate de proporcionar un CSV válido.",
       in_progress: "Importación en curso…",
-      progress: "Se importaron %{importCount} / %{rowCount} registros, con %{errorCount} errores.",
+      progress:
+        "Se importaron %{importCount} / %{rowCount} registros, con %{errorCount} errores.",
       remaining_time: "Tiempo restante estimado:",
       resource: "Recurso",
       sample_download: "Descargar ejemplo CSV",
       sample_hint: "Puedes utilizar este archivo CSV como plantilla",
       start: "Iniciar importación",
       stop: "Detener importación",
-      stopped: "Importación detenida. Se importaron %{importCount} registros, con %{errorCount} errores",
+      stopped:
+        "Importación detenida. Se importaron %{importCount} registros, con %{errorCount} errores",
       title: "Importar datos",
     },
     header: { import_data: "Importar desde JSON" },
     search: {
       title: "Buscar",
-      placeholder: "Buscar candidatos, empresas, contrataciones, seguimientos y notas...",
+      placeholder:
+        "Buscar candidatos, empresas, contrataciones, seguimientos y notas...",
       hint: "Escribe al menos %{min} caracteres para buscar",
       recent_contacts: "Vistos recientemente",
       empty: "No se encontraron resultados",
-      error: "La búsqueda no está disponible en este momento. Inténtalo de nuevo.",
+      error:
+        "La búsqueda no está disponible en este momento. Inténtalo de nuevo.",
       untitled_result: "(sin título)",
       show_more: "Mostrar más",
       groups: {
@@ -442,8 +469,10 @@ export const spanishCrmMessages = {
       },
       error: { unable: "No se pudo importar este archivo." },
       idle: {
-        description_1: "Puedes importar usuarios, empresas, candidatos, empresas, notas y seguimientos.",
-        description_2: "Los datos deben estar en un archivo JSON que coincida con el siguiente ejemplo:",
+        description_1:
+          "Puedes importar usuarios, empresas, candidatos, empresas, notas y seguimientos.",
+        description_2:
+          "Los datos deben estar en un archivo JSON que coincida con el siguiente ejemplo:",
       },
       status: {
         all_success: "Todos los registros se importaron correctamente.",
@@ -463,7 +492,8 @@ export const spanishCrmMessages = {
       deals: {
         categories: "Categorías",
         currency: "Moneda",
-        pipeline_help: "Selecciona qué etapas de contratación deben incluirse en el flujo activo.",
+        pipeline_help:
+          "Selecciona qué etapas de contratación deben incluirse en el flujo activo.",
         pipeline_statuses: "Estados del flujo",
         stages: "Etapas",
       },
@@ -480,7 +510,8 @@ export const spanishCrmMessages = {
       sections: { branding: "Identidad visual" },
       validation: {
         duplicate: "%{display_name} duplicados: %{items}",
-        in_use: "No se pueden eliminar %{display_name} que aún se utilizan en contrataciones: %{items}",
+        in_use:
+          "No se pueden eliminar %{display_name} que aún se utilizan en contrataciones: %{items}",
         validating: "Validando…",
         entities: { categories: "categorías", stages: "etapas" },
       },
@@ -495,18 +526,23 @@ export const spanishCrmMessages = {
       secondary_email_invalid: "%{email} no es un correo electrónico válido",
       secondary_email_is_primary: "%{email} ya es tu correo principal",
       secondary_email_taken: "%{email} ya está en uso por otro usuario",
-      too_many_secondary_emails: "No puedes agregar más de 10 correos secundarios",
-      secondary_emails_help: "Otras direcciones desde las que envías correos. Deja una vacía para eliminarla.",
+      too_many_secondary_emails:
+        "No puedes agregar más de 10 correos secundarios",
+      secondary_emails_help:
+        "Otras direcciones desde las que envías correos. Deja una vacía para eliminarla.",
       inbound: {
-        description: "Puedes empezar a enviar correos a la dirección de recepción de tu servidor, por ejemplo, agregándola al campo %{field}. Atomic CRM procesará los correos y agregará notas a los candidatos correspondientes.",
+        description:
+          "Puedes empezar a enviar correos a la dirección de recepción de tu servidor, por ejemplo, agregándola al campo %{field}. Atomic CRM procesará los correos y agregará notas a los candidatos correspondientes.",
         title: "Correo entrante",
       },
       mcp: {
         title: "Servidor MCP",
-        description: "Usa esta URL para conectar tu asistente de IA a los datos del CRM mediante el Protocolo de Contexto de Modelo (MCP).",
+        description:
+          "Usa esta URL para conectar tu asistente de IA a los datos del CRM mediante el Protocolo de Contexto de Modelo (MCP).",
       },
       password: { change: "Cambiar contraseña" },
-      password_reset_sent: "Se envió un correo electrónico para restablecer tu contraseña",
+      password_reset_sent:
+        "Se envió un correo electrónico para restablecer tu contraseña",
       record_not_found: "Registro no encontrado",
       title: "Perfil",
       updated: "Tu perfil se actualizó correctamente",
